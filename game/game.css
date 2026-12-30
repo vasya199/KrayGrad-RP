@@ -1,0 +1,175 @@
+*{box-sizing:border-box}
+body{display:block;overflow:hidden}
+#view{display:block;width:100vw;height:100vh}
+#help{position:fixed;left:12px;bottom:4px;text-shadow:0 1px 3px #000}
+.panel{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(420px,calc(100vw - 24px));max-height:85vh;max-height:85dvh;overflow-y:auto;overscroll-behavior:contain;scroll-padding-bottom:24px;padding:24px;background:var(--panel);border-radius:10px}
+.panel[hidden]{display:none}
+.panel label{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.panel .main{display:block;width:100%;margin-bottom:14px;background:var(--lamp);color:#1b1406;font-weight:700;text-align:center}
+.panel input:focus{scroll-margin:20px}
+#prompt{position:fixed;left:50%;bottom:60px;transform:translateX(-50%);padding:8px 16px;border-radius:6px;background:var(--panel)}
+#prompt[hidden],.panel button[hidden]{display:none}
+#hint,#prompt{position:fixed;bottom:60px;width:100%;text-align:center;font-weight:700;text-shadow:0 1px 4px #000}
+#slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#slots button{height:80px;padding:4px;border:1px solid #3a4968;text-align:center;font-size:13px}
+.apps{display:flex;gap:8px;margin-bottom:14px}
+.apps button{flex:1;text-align:center;background:#27344f}
+#chat{position:fixed;top:10px;left:10px;width:min(460px,calc(100vw - 20px));max-height:25vh;max-height:25dvh;overflow:hidden;font-size:14px;text-shadow:0 1px 3px #000;pointer-events:none}
+#chat>*{pointer-events:auto}
+#chat-toggle{margin:0 0 5px 48px;padding:4px 8px;background:#000a;border-radius:6px;font-size:12px}
+#chat.collapsed #log,#chat.collapsed #chatbar{display:none}
+#log{max-height:19vh;max-height:19dvh;overflow-y:auto;background:rgba(10,12,18,.72);border-radius:10px;padding:8px 10px;text-shadow:0 1px 3px #000;overscroll-behavior:contain}
+#log:empty{display:none}
+#log b{padding:0 6px;border-radius:4px;background:#178a68}
+#log b.all{background:#2f6fc4}#log b.nrp{background:#666}#log b.gov{background:#b5443a}#log b.radio{background:#8a5cc2}
+#log div{margin-bottom:3px}
+#chatbar{margin:8px 0 0 48px}
+#chatbar[hidden],.apps button[hidden]{display:none}
+.apps button.on{background:var(--lamp);color:#1b1406;text-shadow:none}
+#msg{width:100%;background:var(--panel);border:1px solid #3a4968;border-radius:6px;padding:8px}
+#cmds{width:min(640px,calc(100vw - 24px))}
+#clist{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:12px}
+#clist button{padding:8px 2px;background:#27344f;font-size:13px;text-align:center}
+#slist button{display:block;width:100%;margin-bottom:4px;background:#27344f}
+#cross{position:fixed;left:50%;top:50%;width:5px;height:5px;margin:-2px;border-radius:50%;background:#fff;pointer-events:none}
+#cross[hidden]{display:none}
+#ammo,#bars,#route{position:fixed;right:16px;font-weight:700;text-shadow:0 1px 4px #000;pointer-events:none}
+#ammo{bottom:40px;font-size:22px}#bars{bottom:72px}#route{top:12px;font-size:18px}
+#stats{position:fixed;left:12px;bottom:56px;display:flex;align-items:flex-end;gap:8px;pointer-events:none}
+#map-wrap{position:relative;flex:none}
+#radar{display:block;width:220px;height:auto;border:2px solid #000a;border-radius:8px}
+#radar[hidden]{display:none}
+#map-toggle{display:none;position:absolute;top:3px;right:3px;width:30px;height:30px;padding:0;border-radius:7px;background:#000b;font-size:16px;touch-action:manipulation;pointer-events:auto}
+#map-wrap:has(#radar[hidden]){width:30px;height:30px}
+#status{width:145px;font-size:12px;text-shadow:0 1px 4px #000}
+#nickname{display:block;max-width:145px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.bar{height:7px;margin-top:3px;background:#0008}.bar i{display:block;height:100%}
+#hp{background:#3ecf5a}#ar{background:#4aa8ff}#fd{background:#ffb020}
+#wallet{position:fixed;right:16px;top:12px;font-weight:700;text-shadow:0 1px 4px #000;pointer-events:none}
+#route{top:40px}
+#speedo{position:fixed;right:16px;bottom:96px;font-size:20px;font-weight:700;text-shadow:0 1px 4px #000}
+#pbtn{position:fixed;right:16px;bottom:4px;background:var(--panel)}
+#rad{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;gap:40px;backdrop-filter:blur(4px);background:#0005;z-index:20}
+#rad[hidden]{display:none}
+#rid{position:absolute;top:30px;padding:10px 40px;border-radius:40px;background:#10141ee6;font-weight:700}
+#rleft,#rright{display:flex;flex-direction:column;gap:14px;width:min(290px,35vw);max-height:75vh;overflow-y:auto}
+#rad #rleft button,#rad #rright button{display:flex;justify-content:space-between;align-items:center;gap:10px;border-radius:40px;background:#10141ee6;padding:12px 18px}
+#rad i{font-style:normal;width:24px;height:24px;border-radius:50%;background:#000a;text-align:center}
+#rx{width:64px;height:64px;border-radius:50%;background:#10141ee6;font-size:30px;text-align:center}
+#doc{position:absolute;bottom:40px;width:min(420px,calc(100vw - 24px));max-height:85vh;overflow-y:auto;padding:18px;border-radius:8px;background:#f4efe0;color:#1c1c22}
+#doc[hidden]{display:none}
+#doc input,#doc button{margin:8px 8px 0 0;background:#27344f;color:#fff}
+#stamp{float:right;border:3px solid #2457c5;color:#2457c5;border-radius:50%;width:88px;height:88px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;font-weight:700;transform:rotate(-14deg)}
+#main{position:fixed;inset:0;display:flex;background:#0b0e16f2;z-index:30}
+#main[hidden]{display:none}
+#mside{width:290px;padding:16px;background:#151b2b;display:flex;flex-direction:column;gap:4px;overflow:auto}
+#mside .on{background:#27344f}
+#card{margin-top:auto;white-space:pre-line;padding:10px;border-radius:10px;background:#0b0e16}
+#card.admin{border:2px solid #e03b3b;color:#ffb0b0}
+#mbody{flex:1;padding:24px 40px;overflow:auto}
+#mbody button{display:block;margin-bottom:6px;background:#27344f;min-width:min(360px,100%)}
+#mbody input{background:#121a2b;border:1px solid #3a4968;border-radius:6px;padding:8px;width:min(360px,100%);display:block;margin-bottom:8px}
+#shop.phone{width:min(330px,calc(100vw - 24px));height:min(620px,85vh);max-height:85vh;max-height:85dvh;border:9px solid #05060a;border-radius:38px;background:linear-gradient(#1b2350,#3a1f4d);overflow-y:auto}
+#shop.phone #slist{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#shop.phone #slist button{border-radius:18px;min-height:62px;text-align:center;background:#ffffff1f;margin:0}
+#shop.phone input{grid-column:1/-1;background:#0008;border:0;border-radius:12px;padding:10px}
+#console{position:fixed;inset:5%;max-height:85vh;max-height:85dvh;overflow-y:auto;z-index:40;background:#030a05f5;color:#5dff8a;border:1px solid #2a7a44;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px;font-family:monospace}
+#console[hidden],#x2[hidden]{display:none}
+#clog{flex:1;min-height:60px;overflow:auto;background:#000;padding:8px}
+#console input,#console select,#console button{max-width:100%;background:#08180d;color:#5dff8a;border:1px solid #2a7a44;border-radius:6px;padding:7px;margin:0 4px 4px 0}
+#x2{position:fixed;right:16px;top:70px;background:#e8c21a;color:#201800;font-weight:700;padding:4px 10px;border-radius:6px}
+#lawtabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}#mbody #lawtabs button{min-width:0}
+#ccmd{width:70%}
+#death{z-index:35}
+#doll{display:block;margin:0 auto;background:#0d1220;border-radius:10px}
+#wlist button{display:inline-block;margin:3px;background:#27344f}
+#pause{position:fixed;left:8px;top:8px;width:44px;height:44px;border-radius:50%;background:#000a;text-align:center;padding:0;font-weight:700;z-index:25;touch-action:manipulation}
+#modes{z-index:45}
+#nickname-modal{z-index:46}
+#nickname-input{width:100%;padding:10px;margin:5px 0 12px;background:#121a2b;border:1px solid #3a4968;border-radius:6px;color:inherit;font:inherit}
+#saved-nicks{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:7px;margin:8px 0 12px}
+#saved-nicks button{min-height:42px;background:#27344f}
+#nickname-error{color:#ff8585;min-height:1.2em}
+#touch[hidden]{display:none}
+#joy{position:fixed;left:30px;bottom:30px;width:140px;height:140px;border-radius:50%;background:#fff3;touch-action:none;z-index:15}
+#joydot{position:absolute;left:45px;top:45px;width:50px;height:50px;border-radius:50%;background:#fffa}
+#tkeys{position:fixed;right:20px;bottom:120px;display:grid;grid-template-columns:repeat(2,70px);gap:10px;z-index:15}
+#tkeys button{height:70px;border-radius:50%;background:#000a;text-align:center;touch-action:none;padding:0}
+#ttop{position:fixed;left:50%;top:6px;transform:translateX(-50%);display:flex;gap:6px;z-index:15}
+#ttop button{background:#000a}
+body:has(#touch:not([hidden])) #help{display:none}
+
+@media(max-width:950px){
+  #pause{left:5px;top:5px;width:32px;height:32px;font-size:13px}
+  #chat{top:39px;left:5px;width:min(240px,38vw);max-height:25vh;max-height:25dvh;font-size:11px}
+  #chat-toggle{margin-left:0;padding:3px 6px;font-size:10px}
+  #log{max-height:17vh;max-height:17dvh;padding:5px 6px}
+  #chatbar{margin:5px 0 0}
+  #chatbar .apps{gap:3px;margin-bottom:4px}
+  #chatbar .apps button{padding:4px 2px;font-size:10px}
+  #msg{padding:6px;font-size:14px}
+  #ttop{top:4px;gap:3px;max-width:calc(100vw - 92px)}
+  #ttop button{min-width:35px;height:30px;padding:3px 7px;font-size:11px}
+  #stats{left:auto;right:5px;top:39px;bottom:auto;gap:5px;align-items:flex-start;flex-direction:row-reverse}
+  #radar{width:clamp(96px,16vw,150px)}
+  #map-toggle{display:block;width:26px;height:26px;font-size:14px}
+  #map-wrap:has(#radar[hidden]){width:26px;height:26px}
+  #status{width:clamp(58px,10vw,90px);font-size:10px}
+  #nickname{max-width:100%;font-size:10px}
+  #status .bar{height:5px;margin-top:3px}
+  #wallet{top:132px;right:5px;max-width:clamp(155px,35vw,260px);text-align:right;font-size:10px;line-height:1.2}
+  #speedo{right:6px;bottom:152px;font-size:14px}
+  #ammo{right:6px;bottom:174px;font-size:15px}
+  #route{top:35px;left:50%;right:auto;transform:translateX(-50%);font-size:12px}
+  #pbtn,#help{display:none}
+  #joy{left:6px;bottom:8px;width:clamp(86px,22vw,112px);height:clamp(86px,22vw,112px)}
+  #joydot{left:50%;top:50%;width:38%;height:38%;transform:translate(-50%,-50%)}
+  #tkeys{right:6px;bottom:8px;grid-template-columns:repeat(2,clamp(40px,11vw,52px));gap:5px}
+  #tkeys button{height:clamp(40px,11vw,52px);font-size:11px}
+  #rad{gap:8px;padding:10px}
+  #rid{top:8px;padding:7px 20px}
+  #rleft,#rright{width:calc((100vw - 100px)/2);max-height:68vh;gap:7px}
+  #rad #rleft button,#rad #rright button{padding:8px 10px;font-size:12px}
+  #rx{width:44px;height:44px;font-size:22px}
+  #doc{bottom:8px;max-height:75vh}
+  #main{max-height:85vh;max-height:85dvh}
+  #mside{width:min(220px,32vw);padding:8px}
+  #mbody{padding:12px}
+  #console{inset:3%;max-height:85vh;max-height:85dvh;padding:8px;font-size:12px}
+  #console input,#console select,#console button{padding:6px;font-size:12px}
+  #death,#ward,#register,#menu,#faction,#phone,#inventory,#cmds,#shop,#nickname-modal,#modes{max-height:85vh;max-height:85dvh}
+}
+
+@media(max-width:600px){
+  #chat{width:min(190px,42vw)}
+  #stats{top:38px}
+  #radar{width:clamp(88px,25vw,125px)}
+  #status{width:clamp(54px,17vw,74px)}
+  #wallet{top:126px;max-width:42vw;font-size:9px}
+  #ttop button{min-width:31px;padding:3px 5px;font-size:10px}
+  #joy{width:90px;height:90px}
+  #tkeys{grid-template-columns:repeat(2,42px);gap:4px}
+  #tkeys button{height:42px;font-size:10px}
+  #rad{gap:4px}
+  #rleft,#rright{width:calc((100vw - 72px)/2)}
+  #rad #rleft button,#rad #rright button{padding:6px;font-size:10px}
+  #rx{width:36px;height:36px}
+  #main{flex-direction:column}
+  #mside{width:100%;max-height:35%;flex-direction:row;flex-wrap:wrap}
+  #mside>button{flex:1 1 42%;min-width:0}
+  #card{display:none}
+  #mbody{min-height:0;padding:8px}
+  #mbody button{min-width:0}
+  #clist{grid-template-columns:repeat(3,1fr)}
+}
+
+@media(max-width:950px) and (orientation:landscape){
+  #joy{width:clamp(86px,18vh,106px);height:clamp(86px,18vh,106px)}
+  #tkeys{grid-template-columns:repeat(2,clamp(40px,9vh,48px))}
+  #tkeys button{height:clamp(40px,9vh,48px)}
+  #radar{width:clamp(100px,20vh,145px)}
+  #stats{top:38px}
+  #wallet{top:calc(42px + 20vh);font-size:9px}
+  #chat{max-height:25vh;max-height:25dvh}
+  #log{max-height:16vh;max-height:16dvh}
+}

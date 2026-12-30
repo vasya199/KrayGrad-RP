@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<title>Крайград RP</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <h1>Крайград<small>ролевая игра</small></h1>
+  <button data-page="home" class="active">Главная</button>
+  <button data-page="settings">Настройки</button>
+  <p id="online">Сервер-заглушка<br><b>137 / 500</b> игроков (данные ненастоящие)</p>
+</nav>
+<main>
+  <section id="home">
+    <div class="hero">
+      <h2>Город на краю карты ждёт новых жителей</h2>
+      <label for="nick">Ваш ник</label>
+      <div class="row">
+        <input id="nick" maxlength="24" placeholder="Ivan_Petrov" spellcheck="false">
+        <button id="play">Играть</button>
+      </div>
+      <p id="message" role="status"></p>
+    </div>
+    <h3>Новости</h3>
+    <div id="news"></div>
+  </section>
+  <section id="settings" hidden>
+    <h2>Графика</h2>
+    <label>Качество <select id="quality"><option value="low">Низкое</option><option value="medium">Среднее</option><option value="high">Высокое</option></select></label>
+    <label>Разрешение <select id="resolution"><option>1280x720</option><option>1600x900</option><option>1920x1080</option></select></label>
+    <label>Лимит FPS <select id="fps"><option>30</option><option>60</option><option>120</option></select></label>
+    <label>Полный экран <input type="checkbox" id="fullscreen"></label>
+    <h2>Звук</h2>
+    <label>Общая громкость <input type="range" id="master"></label>
+    <label>Музыка <input type="range" id="music"></label>
+    <label>Эффекты <input type="range" id="effects"></label>
+    <p>Изменения сохраняются сразу и заработают в игре на следующих этапах.</p>
+  </section>
+</main>
+<script src="renderer.js"></script>
+</body>
+</html>
