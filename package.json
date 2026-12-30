@@ -1,0 +1,23 @@
+{
+  "name": "kraygrad-rp",
+  "version": "0.2.0",
+  "private": true,
+  "main": "dist/main/main.js",
+  "scripts": {
+    "build": "tsc && node copy-static.js && esbuild game/game.ts --bundle --minify --outfile=dist/renderer/game.js",
+    "start": "npm run build && electron ."
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "electron": "^45.8.2",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/cli": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
+    "three": "^0.188.0"
+  }
+}

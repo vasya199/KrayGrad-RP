@@ -1,0 +1,7 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "module": "commonjs", "strict": true,
+    "rootDir": "launcher", "outDir": "dist", "types": ["node"], "skipLibCheck": true
+  },
+  "include": ["launcher"]
+}
